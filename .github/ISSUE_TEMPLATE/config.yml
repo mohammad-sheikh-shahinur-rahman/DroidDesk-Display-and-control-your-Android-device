@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download the latest release
+    url: https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest
+    about: Get the latest Windows, Linux and macOS builds and checksums.
+  - name: User documentation
+    url: https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device#user-documentation
+    about: Read the usage docs before opening an issue.
