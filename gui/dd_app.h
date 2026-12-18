@@ -29,7 +29,7 @@
 #define DROIDDESK_GUI_VERSION L"1.0.0"
 #endif
 #ifndef DROIDDESK_REPO
-#define DROIDDESK_REPO L"Itamadersomajinc/DroidDesk"
+#define DROIDDESK_REPO L"mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device"
 #endif
 
 #define APP_CLASS L"DroidDeskGuiWindow"

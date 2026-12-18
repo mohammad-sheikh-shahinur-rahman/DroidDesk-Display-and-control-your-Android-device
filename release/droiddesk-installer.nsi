@@ -41,7 +41,7 @@ VIAddVersionKey "LegalCopyright" "Itamadersomajinc"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\droiddesk-gui.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Launch DroidDesk"
 !define MUI_FINISHPAGE_LINK "DroidDesk on GitHub"
-!define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/Itamadersomajinc/DroidDesk"
+!define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${APP_DIR}/../LICENSE"

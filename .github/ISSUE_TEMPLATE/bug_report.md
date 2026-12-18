@@ -9,12 +9,12 @@ assignees: ''
 
 _Please read the [prerequisites] to run droiddesk._
 
-[prerequisites]: https://github.com/Itamadersomajinc/DroidDesk#prerequisites
+[prerequisites]: https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device#prerequisites
 
 _Also read the [FAQ] and check if your [issue][issues] already exists._
 
-[FAQ]: https://github.com/Itamadersomajinc/DroidDesk/blob/master/FAQ.md
-[issues]: https://github.com/Itamadersomajinc/DroidDesk/issues
+[FAQ]: https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/blob/main/FAQ.md
+[issues]: https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/issues
 
 ## Environment
 

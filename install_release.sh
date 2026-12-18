@@ -2,8 +2,8 @@
 set -e
 
 BUILDDIR=build-auto
-PREBUILT_SERVER_URL=https://github.com/Itamadersomajinc/DroidDesk/releases/download/v1.0.0/droiddesk-server-v1.0.0
-PREBUILT_SERVER_SHA256=7adb82c9634e015df3b34d7eef44a2a0fde4cd2a5d302a886e438e47f15c1739
+PREBUILT_SERVER_URL=https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/download/v1.0.0/droiddesk-server-v1.0.0
+PREBUILT_SERVER_SHA256=63e812e87867c15ca3b825bad23654e4976ee87f3f86b3a473f4f4d8c2fb6b35
 
 echo "[droiddesk] Downloading prebuilt server..."
 wget "$PREBUILT_SERVER_URL" -O droiddesk-server

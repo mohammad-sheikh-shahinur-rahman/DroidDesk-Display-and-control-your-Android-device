@@ -1,17 +1,38 @@
-# DroidDesk (v1.0.0)
+# DroidDesk
+
+[![Latest release](https://img.shields.io/github/v/release/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device?style=flat-square&label=release)](https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest)
+[![Release Build](https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/actions/workflows/release.yml/badge.svg)](https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/actions/workflows/release.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-0ea5e9?style=flat-square)](#downloads)
 
 <img src="app/data/droiddesk.svg" width="128" height="128" alt="DroidDesk" align="right" />
 
 DroidDesk lets you mirror and control your Android device from your computer
 (video, audio, keyboard, mouse and more) over USB or Wi-Fi. It does not require
-_root_ access or any app installed on the device. It works on _Linux_,
-_Windows_, and _macOS_.
+_root_ access or any app installed on the device. It works on **Windows**,
+**Linux**, and **macOS**.
 
 ![screenshot](assets/screenshot-debian-600.jpg)
 
+## Downloads
+
+Get the latest builds from the [Releases](https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest) page. Every
+release is built automatically by GitHub Actions for all three platforms.
+
+| Platform | Package | Notes |
+| --- | --- | --- |
+| Windows | `DroidDesk-Setup-1.0.0.exe` | Installer (recommended), Start Menu / Desktop shortcuts |
+| Windows | `droiddesk-win64-1.0.0.zip` | Portable — includes `droiddesk-gui.exe`, `droiddesk.exe`, `adb.exe` and DLLs |
+| Linux | `droiddesk-linux-x86_64-1.0.0.tar.gz` | Extract and run `./droiddesk` |
+| macOS (Apple Silicon) | `droiddesk-macos-aarch64-1.0.0.tar.gz` | Extract and run `./droiddesk` |
+| macOS (Intel) | `droiddesk-macos-x86_64-1.0.0.tar.gz` | Extract and run `./droiddesk` |
+| Server | `droiddesk-server-v1.0.0` | Standalone server package (also embedded in the clients) |
+
+`SHA256SUMS.txt` is attached to every release.
+
 ## What is new in DroidDesk?
 
-- 🖥️ **DroidDesk Launcher (Windows GUI)** — `droiddesk-gui.exe`:
+- **DroidDesk Launcher (Windows GUI)** — `droiddesk-gui.exe`:
   - device list (USB + Wi-Fi) with model and state
   - one-click Mirror / Audio / Screen-off / Stay-awake / Always-on-top options
   - presets for max size, FPS and video bitrate
@@ -20,21 +41,22 @@ _Windows_, and _macOS_.
     plus Wi-Fi quick connect and mDNS discovery of pairing services
   - **saved profiles** (stored in `%APPDATA%\DroidDesk\profiles.ini`)
   - recording to file, one-click screenshot
-  - **Phone Control Panel**: always-on-top sidebar with volume, navigation,
-    rotation, DPI, screenshot, screen recording, clipboard paste, file push,
-    wake/sleep and lock/unlock
+  - **Phone Control Panel**: a floating controller button docked inside the
+    mirror window expands with a smooth animation into a dark control panel —
+    volume, navigation, rotation, DPI, screenshot, screen recording, clipboard
+    paste, file push, wake/sleep, lock/unlock and power
   - **drag & drop** an APK to install it, or any file to push it to `/sdcard/Download/`
   - **system tray** integration
   - **English / বাংলা** interface (toggle with the button in the top-right)
-  - built-in update check
-- 📦 **Windows installer** (`DroidDesk-Setup-*.exe`): Start Menu and Desktop
+  - built-in update check for the latest GitHub release
+- **Windows installer** (`DroidDesk-Setup-*.exe`): Start Menu and Desktop
   shortcuts, Add/Remove Programs entry, uninstaller.
-- 📦 **Single-file friendly build**: `droiddesk-server` APK is embedded in
-  `droiddesk.exe`; a standalone `droiddesk-server` next to the exe still takes
+- **Single-file friendly build**: `droiddesk-server` is embedded in the client
+  binary; a standalone `droiddesk-server` next to the executable still takes
   priority if present.
-- 🧹 **Configuration file**: put default options in `droiddesk.conf`.
-- 🎨 Original DroidDesk logo/icon.
-- 🔤 CLI tool with the full set of DroidDesk options.
+- **Configuration file**: put default options in `droiddesk.conf`.
+- **Original DroidDesk logo/icon**.
+- **CLI tool** with the full set of DroidDesk options on Windows, Linux and macOS.
 
 ## Features
 
@@ -48,7 +70,7 @@ _Windows_, and _macOS_.
 - physical [keyboard][hid-keyboard] and [mouse][hid-mouse] simulation (HID)
 - [gamepad](doc/gamepad.md) support
 - [OTG mode](doc/otg.md)
-- and more…
+- and more… (see the [user documentation](#user-documentation))
 
 [hid-keyboard]: doc/keyboard.md#physical-keyboard-simulation
 [hid-mouse]: doc/mouse.md#physical-mouse-simulation
@@ -56,7 +78,7 @@ _Windows_, and _macOS_.
 ## Prerequisites
 
 The Android device requires at least API 21 (Android 5.0).
-[Audio forwarding](doc/audio.md) is supported for API >= 30 (Android 11+).
+[Audio forwarding](doc/audio.md) is supported for Android 11+ (API >= 30).
 
 Make sure you [enabled USB debugging][enable-adb] on your device(s).
 On some devices (especially Xiaomi), you may also need to enable
@@ -73,13 +95,28 @@ Run `DroidDesk-Setup-1.0.0.exe` and follow the wizard. After installation launch
 
 ### Portable
 
-Extract the `droiddesk-win64-1.0.0.zip` archive anywhere and run either:
+Extract `droiddesk-win64-1.0.0.zip` anywhere and run either:
 
 - `droiddesk-gui.exe` — the graphical launcher
 - `droiddesk.exe` — the command-line tool (console)
 
-The zip is self-contained: `adb.exe`, required DLLs and (in portable mode)
-`droiddesk-server` are included.
+The zip is self-contained: `adb.exe`, required DLLs and `droiddesk-server` are
+included.
+
+## Linux and macOS
+
+Download the archive for your platform from [Releases](https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest),
+extract it, and run the binary:
+
+```bash
+tar xzf droiddesk-linux-x86_64-1.0.0.tar.gz
+cd droiddesk-linux-x86_64-1.0.0
+./droiddesk
+```
+
+Replace the archive name with `droiddesk-macos-aarch64-1.0.0.tar.gz` (Apple
+Silicon) or `droiddesk-macos-x86_64-1.0.0.tar.gz` (Intel) on macOS. The archive
+already includes `adb`, the server package and the required files.
 
 ## Quick start (CLI)
 
@@ -143,19 +180,46 @@ Example `droiddesk.conf`:
 
 ## Build from source
 
+### GitHub Actions (all platforms)
+
+Pushing a version tag (for example `v1.0.0`) runs
+[`.github/workflows/release.yml`](.github/workflows/release.yml), which:
+
+1. builds `droiddesk-server` on Ubuntu with JDK 17 and Android SDK;
+2. builds the **Windows x64** client, Win32 launcher, portable ZIP and NSIS installer on Ubuntu;
+3. builds the **Linux x86_64** client archive on Ubuntu 22.04;
+4. builds the **macOS arm64** (Apple Silicon) and **macOS x86_64** (Intel) archives on macOS runners;
+5. generates `SHA256SUMS.txt` and attaches every file to the GitHub Release.
+
+You can also trigger the workflow manually from the **Actions** tab
+(`Release Build & Publish` → *Run workflow*) and pass a version such as
+`1.0.0`. Manual runs without publishing are supported by disabling the
+`publish` option.
+
 ### Windows (cross-compile from Linux / WSL)
 
 ```bash
 sudo apt install meson ninja-build nasm mingw-w64 mingw-w64-tools \
-    libz-mingw-w64-dev cmake autoconf automake libtool nsis osslsigncode
+    libz-mingw-w64-dev cmake autoconf automake libtool nsis
 export VERSION=1.0.0
-release/build_server.sh          # optional: build server APK (needs JDK + Android SDK)
-release/build_windows.sh 64      # builds droiddesk.exe, droiddesk-gui.exe and dist/
-release/package_client.sh win64 zip
-release/build_installer.sh       # creates release/output/DroidDesk-Setup-1.0.0.exe
+bash release/build_server.sh          # optional: build server (needs JDK + Android SDK)
+bash release/build_windows.sh 64      # builds droiddesk.exe, droiddesk-gui.exe and dist/
+bash release/package_client.sh win64 zip
+bash release/build_installer.sh       # creates release/output/DroidDesk-Setup-1.0.0.exe
 ```
 
-### Code signing
+### Linux / macOS
+
+```bash
+export VERSION=1.0.0
+bash release/build_server.sh
+bash release/build_linux.sh x86_64      # or: bash release/build_macos.sh aarch64|x86_64
+bash release/package_client.sh linux-x86_64 tar.gz
+```
+
+See [doc/build.md](doc/build.md) and [doc/develop.md](doc/develop.md) for details.
+
+### Code signing (Windows)
 
 Get an Authenticode certificate (`.pfx`) and run:
 
@@ -169,22 +233,12 @@ release/sign_windows.sh \
 
 Without signing, Windows SmartScreen may show an "Unknown publisher" warning.
 
-### Linux / macOS
-
-```bash
-export VERSION=1.0.0
-release/build_server.sh
-release/build_linux.sh x86_64        # or build_macos.sh arm64 / x86_64
-release/package_client.sh linux-x86_64 tar.gz
-```
-
-See [doc/build.md](doc/build.md) and [doc/develop.md](doc/develop.md) for details.
-
 ## Resources
 
 - [FAQ](FAQ.md)
 - [Build instructions](doc/build.md)
 - [Developers](doc/develop.md)
+- [Release workflow](.github/workflows/release.yml)
 
 ## License
 
