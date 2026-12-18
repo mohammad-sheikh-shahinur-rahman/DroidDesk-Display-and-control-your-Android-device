@@ -90,8 +90,8 @@ apw_populate(void) {
         wchar_t *copy = _wcsdup(g_raw);
         if (copy) {
             wchar_t *save = NULL;
-            for (wchar_t *line = wcstok(copy, L"\r\n", &save); line;
-                 line = wcstok(NULL, L"\r\n", &save)) {
+            for (wchar_t *line = dd_strtok(copy, L"\r\n", &save); line;
+                 line = dd_strtok(NULL, L"\r\n", &save)) {
                 trim_w(line);
                 wchar_t *pkg = line;
                 if (wcsncmp(pkg, L"package:", 8) == 0) {

@@ -279,8 +279,8 @@ update_devices_from_output(const wchar_t *out) {
         _snwprintf(copy, 8191, L"%s", out);
         copy[8191] = L'\0';
         wchar_t *save = NULL;
-        for (wchar_t *line = wcstok(copy, L"\r\n", &save); line;
-             line = wcstok(NULL, L"\r\n", &save)) {
+        for (wchar_t *line = dd_strtok(copy, L"\r\n", &save); line;
+             line = dd_strtok(NULL, L"\r\n", &save)) {
             trim_w(line);
             if (!line[0] || wcsstr(line, L"List of devices") == line
                     || wcsstr(line, L"* daemon") == line) {
@@ -291,15 +291,15 @@ update_devices_from_output(const wchar_t *out) {
             }
             struct device_info *d = &next[nextCount];
             wchar_t *ctx = NULL;
-            wchar_t *serial = wcstok(line, L"\t ", &ctx);
-            wchar_t *state = wcstok(NULL, L"\t ", &ctx);
+            wchar_t *serial = dd_strtok(line, L"\t ", &ctx);
+            wchar_t *state = dd_strtok(NULL, L"\t ", &ctx);
             if (!serial || !state) {
                 continue;
             }
             _snwprintf(d->serial, 159, L"%s", serial);
             _snwprintf(d->state, 63, L"%s", state);
             wchar_t *tok;
-            while ((tok = wcstok(NULL, L"\t ", &ctx))) {
+            while ((tok = dd_strtok(NULL, L"\t ", &ctx))) {
                 if (wcsncmp(tok, L"model:", 6) == 0) {
                     _snwprintf(d->model, 159, L"%s", tok + 6);
                 }
@@ -992,13 +992,13 @@ auto_reconnect_thread(LPVOID lp) {
         copy[8191] = L'\0';
         free(svc);
         wchar_t *save = NULL;
-        for (wchar_t *line = wcstok(copy, L"\r\n", &save); line;
-             line = wcstok(NULL, L"\r\n", &save)) {
+        for (wchar_t *line = dd_strtok(copy, L"\r\n", &save); line;
+             line = dd_strtok(NULL, L"\r\n", &save)) {
             trim_w(line);
             wchar_t *ctx = NULL;
-            wchar_t *name = wcstok(line, L"\t ", &ctx);
-            wchar_t *type = wcstok(NULL, L"\t ", &ctx);
-            wchar_t *addr = wcstok(NULL, L"\t ", &ctx);
+            wchar_t *name = dd_strtok(line, L"\t ", &ctx);
+            wchar_t *type = dd_strtok(NULL, L"\t ", &ctx);
+            wchar_t *addr = dd_strtok(NULL, L"\t ", &ctx);
             if (!name || !type || !addr
                     || !wcsstr(type, L"_adb-tls-connect._tcp")
                     || !wcschr(addr, L':')) {

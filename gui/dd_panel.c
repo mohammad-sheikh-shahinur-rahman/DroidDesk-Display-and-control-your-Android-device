@@ -259,7 +259,7 @@ panel_job_thread(LPVOID lp) {
     panel_post_log(note);
     if (ec != 0 && out && out[0]) {
         wchar_t *save = NULL;
-        wchar_t *line = wcstok(out, L"\r\n", &save);
+        wchar_t *line = dd_strtok(out, L"\r\n", &save);
         if (line && line[0]) {
             wchar_t err[512];
             _snwprintf(err, 511, L"[panel] %s", line);

@@ -25,6 +25,32 @@
 #include <string.h>
 #include <wchar.h>
 
+/* Portable wcstok with an explicit context pointer (C11/MSVC semantics).
+ * Some MinGW-w64 releases only expose the two-argument C wcstok, so avoid it. */
+static inline wchar_t *dd_strtok(wchar_t *str, const wchar_t *delim,
+                                 wchar_t **ctx) {
+    if (!ctx) {
+        return NULL;
+    }
+    wchar_t *s = str ? str : *ctx;
+    if (!s) {
+        return NULL;
+    }
+    s += wcsspn(s, delim);
+    if (*s == L'\0') {
+        *ctx = NULL;
+        return NULL;
+    }
+    wchar_t *end = s + wcscspn(s, delim);
+    if (*end == L'\0') {
+        *ctx = NULL;
+    } else {
+        *end = L'\0';
+        *ctx = end + 1;
+    }
+    return s;
+}
+
 #ifndef DROIDDESK_GUI_VERSION
 #define DROIDDESK_GUI_VERSION L"1.0.0"
 #endif

@@ -80,16 +80,16 @@ handle_discovered(wchar_t *out) {
         copy[4095] = L'\0';
         free(out);
         wchar_t *save = NULL;
-        for (wchar_t *line = wcstok(copy, L"\r\n", &save); line;
-             line = wcstok(NULL, L"\r\n", &save)) {
+        for (wchar_t *line = dd_strtok(copy, L"\r\n", &save); line;
+             line = dd_strtok(NULL, L"\r\n", &save)) {
             trim_w(line);
             if (!line[0] || wcsstr(line, L"List of discovered")) {
                 continue;
             }
             wchar_t *ctx = NULL;
-            wchar_t *name = wcstok(line, L"\t ", &ctx);
-            wchar_t *type = wcstok(NULL, L"\t ", &ctx);
-            wchar_t *addr = wcstok(NULL, L"\t ", &ctx);
+            wchar_t *name = dd_strtok(line, L"\t ", &ctx);
+            wchar_t *type = dd_strtok(NULL, L"\t ", &ctx);
+            wchar_t *addr = dd_strtok(NULL, L"\t ", &ctx);
             if (!name || !type || !addr || !wcsstr(type, L"pairing")) {
                 continue;
             }

@@ -1180,8 +1180,8 @@ wnd_proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         wchar_t *text = (wchar_t *) lParam;
         if (text) {
             wchar_t *save = NULL;
-            for (wchar_t *l = wcstok(text, L"\r\n", &save); l;
-                 l = wcstok(NULL, L"\r\n", &save)) {
+            for (wchar_t *l = dd_strtok(text, L"\r\n", &save); l;
+                 l = dd_strtok(NULL, L"\r\n", &save)) {
                 log_line(L"%s", l);
             }
             free(text);
