@@ -1,0 +1,34 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = 'com.Itamadersomajinc.droiddesk'
+    compileSdk = 37
+    compileSdkMinor = 2
+    buildToolsVersion = "37.0.0"
+    defaultConfig {
+        applicationId = "com.Itamadersomajinc.droiddesk"
+        minSdkVersion 21
+        targetSdkVersion 37
+        versionCode 10000
+        versionName "1.0.0"
+        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    buildFeatures {
+        buildConfig = true
+        aidl = true
+    }
+    lint {
+        disable 'UseRequiresApi'
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+apply from: "$project.rootDir/config/android-checkstyle.gradle"

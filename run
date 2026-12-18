@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run DroidDesk generated in the specified BUILDDIR.
+#
+# This provides the same feature as "ninja run", except that it is possible to
+# pass arguments to droiddesk.
+#
+# Syntax: ./run BUILDDIR <droiddesk options ...>
+if [[ $# = 0 ]]
+then
+    echo "Syntax: $0 BUILDDIR <droiddesk options>" >&2
+    exit 1
+fi
+
+BUILDDIR="$1"
+shift
+
+if [[ ! -d "$BUILDDIR" ]]
+then
+    echo "The build dir \"$BUILDDIR\" does not exist." >&2
+    exit 1
+fi
+
+DROIDDESK_ICON_DIR="app/data" \
+DROIDDESK_SERVER_PATH="$BUILDDIR/server/droiddesk-server" \
+"$BUILDDIR/app/droiddesk" "$@"

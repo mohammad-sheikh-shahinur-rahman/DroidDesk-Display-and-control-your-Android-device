@@ -1,0 +1,3 @@
+rootProject.name = "DroidDesk"
+include ':app'
+include ':server'

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidDesk</string>
+    <string name="app_subtitle">Display &amp; Control Studio</string>
+    <string name="tab_mirror">Connect</string>
+    <string name="tab_inspect">Inspect</string>
+    <string name="tab_tools">Control</string>
+    <string name="cd_copy_command">Copy command to clipboard</string>
+    <string name="cd_refresh_hardware">Refresh device diagnostics</string>
+    <string name="cd_launch_app">Launch application</string>
+    <string name="cd_select_app_start">Use app for --start-app flag</string>
+</resources>
