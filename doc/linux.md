@@ -2,79 +2,49 @@
 
 ## Install
 
-### From the official release
+### Installer (.deb, Debian / Ubuntu)
 
-Download a static build of the [latest release]:
-
- - [`droiddesk-linux-x86_64-v1.0.0.tar.gz`][direct-linux-x86_64] (x86_64)  
-   <sub>SHA-256: `2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e`</sub>
-
-[latest release]: https://github.com/Itamadersomajinc/DroidDesk/releases/latest
-[direct-linux-x86_64]: https://github.com/Itamadersomajinc/DroidDesk/releases/download/v1.0.0/droiddesk-linux-x86_64-v1.0.0.tar.gz
-
-and extract it.
-
-
-### From your package manager
-
-<a href="https://github.com/Itamadersomajinc/DroidDesk"><img src="https://github.com/Itamadersomajinc/DroidDesk" alt="Packaging status" align="right"></a>
-
-DroidDesk is packaged in several distributions and package managers:
-
- - Debian/Ubuntu: ~~`apt install droiddesk`~~ _(obsolete version)_
- - Arch Linux: `pacman -S droiddesk`
- - Fedora: `dnf copr enable zeno/droiddesk && dnf install droiddesk`
- - Gentoo: `emerge droiddesk`
- - Snap: ~~`snap install droiddesk`~~ _(obsolete version)_
- - … (see [repology](https://github.com/Itamadersomajinc/DroidDesk))
-
-
-### From an install script
-
-To install the latest release from `master`, follow this simplified process.
-
-First, you need to install the required packages:
+Download `DroidDesk-1.0.0-linux-amd64.deb` from the
+[latest release][latest release] and install it:
 
 ```bash
-# for Debian/Ubuntu
-sudo apt install ffmpeg libsdl3-0 libusb-1.0-0 adb wget va-driver-all \
-                 gcc git pkg-config meson ninja-build libsdl3-dev \
-                 libavcodec-dev libavdevice-dev libavformat-dev libavutil-dev \
-                 libswresample-dev libusb-1.0-0-dev libv4l-dev libdrm-dev
+sudo apt install ./DroidDesk-1.0.0-linux-amd64.deb
 ```
 
-Then clone the repo and execute the installation script
-([source](/install_release.sh)):
-
-```bash
-git clone https://github.com/Itamadersomajinc/DroidDesk
-cd droiddesk
-./install_release.sh
-```
-
-When a new release is out, update the repo and reinstall:
-
-```bash
-git pull
-./install_release.sh
-```
+The package requires glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+) and
+`libudev1`. It installs the client, `adb`, the server package, desktop entries,
+icons, manual page and shell completions under `/opt/droiddesk` and
+`/usr/share`, with `/usr/bin/droiddesk` as the launcher.
 
 To uninstall:
 
 ```bash
-sudo ninja -Cbuild-auto uninstall
+sudo apt remove droiddesk
 ```
 
-_Note that this simplified process only works for released versions (it
-downloads a prebuilt server binary), so for example you can't use it for testing
-the development branch (`dev`)._
+[latest release]: https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest
 
-_See [build.md](build.md) to build and install the app manually._
+### Portable archive
 
+Download `droiddesk-linux-x86_64-1.0.0.tar.gz` from the
+[latest release][latest release] and extract it:
+
+```bash
+tar xzf droiddesk-linux-x86_64-1.0.0.tar.gz
+cd droiddesk-linux-x86_64-1.0.0
+./droiddesk
+```
+
+The archive is self-contained: it includes `adb`, the server package, icons and
+the manual page.
+
+### Build from source
+
+See [build.md](build.md) and the [README](../README.md#build-from-source).
 
 ## Run
 
-_Make sure that your device meets the [prerequisites](/README.md#prerequisites)._
+_Make sure that your device meets the [prerequisites](../README.md#prerequisites)._
 
 Once installed, run from a terminal:
 
@@ -89,6 +59,7 @@ droiddesk --no-audio --record=file.mkv
 ```
 
 Documentation for command line arguments is available:
- - `man droiddesk`
- - `droiddesk --help`
- - on [github](/README.md)
+
+- `man droiddesk`
+- `droiddesk --help`
+- [README](../README.md)

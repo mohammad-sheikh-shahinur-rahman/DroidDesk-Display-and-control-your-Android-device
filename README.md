@@ -21,11 +21,14 @@ release is built automatically by GitHub Actions for all three platforms.
 
 | Platform | Package | Notes |
 | --- | --- | --- |
-| Windows | `DroidDesk-Setup-1.0.0.exe` | Installer (recommended), Start Menu / Desktop shortcuts |
-| Windows | `droiddesk-win64-1.0.0.zip` | Portable — includes `droiddesk-gui.exe`, `droiddesk.exe`, `adb.exe` and DLLs |
-| Linux | `droiddesk-linux-x86_64-1.0.0.tar.gz` | Extract and run `./droiddesk` |
-| macOS (Apple Silicon) | `droiddesk-macos-aarch64-1.0.0.tar.gz` | Extract and run `./droiddesk` |
-| macOS (Intel) | `droiddesk-macos-x86_64-1.0.0.tar.gz` | Extract and run `./droiddesk` |
+| Windows (x64) | `DroidDesk-Setup-1.0.0.exe` | Installer (recommended), Start Menu / Desktop shortcuts |
+| Windows (x64) | `droiddesk-win64-1.0.0.zip` | Portable — includes `droiddesk-gui.exe`, `droiddesk.exe`, `adb.exe` and DLLs |
+| Linux (x86_64) | `DroidDesk-1.0.0-linux-amd64.deb` | Debian/Ubuntu installer — `sudo apt install ./DroidDesk-1.0.0-linux-amd64.deb` |
+| Linux (x86_64) | `droiddesk-linux-x86_64-1.0.0.tar.gz` | Portable — extract and run `./droiddesk` |
+| macOS (Apple Silicon) | `DroidDesk-1.0.0-macos-arm64.dmg` / `.pkg` | Installer disk image / standalone installer |
+| macOS (Intel) | `DroidDesk-1.0.0-macos-x86_64.dmg` / `.pkg` | Installer disk image / standalone installer |
+| macOS (Apple Silicon) | `droiddesk-macos-aarch64-1.0.0.tar.gz` | Portable — extract and run `./droiddesk` |
+| macOS (Intel) | `droiddesk-macos-x86_64-1.0.0.tar.gz` | Portable — extract and run `./droiddesk` |
 | Server | `droiddesk-server-v1.0.0` | Standalone server package (also embedded in the clients) |
 
 `SHA256SUMS.txt` is attached to every release.
@@ -49,8 +52,8 @@ release is built automatically by GitHub Actions for all three platforms.
   - **system tray** integration
   - **English / বাংলা** interface (toggle with the button in the top-right)
   - built-in update check for the latest GitHub release
-- **Windows installer** (`DroidDesk-Setup-*.exe`): Start Menu and Desktop
-  shortcuts, Add/Remove Programs entry, uninstaller.
+- **Installers for every platform**: Windows `DroidDesk-Setup-*.exe`, Linux
+  Debian/Ubuntu `.deb`, and macOS `.pkg` + `.dmg`.
 - **Single-file friendly build**: `droiddesk-server` is embedded in the client
   binary; a standalone `droiddesk-server` next to the executable still takes
   priority if present.
@@ -103,9 +106,22 @@ Extract `droiddesk-win64-1.0.0.zip` anywhere and run either:
 The zip is self-contained: `adb.exe`, required DLLs and `droiddesk-server` are
 included.
 
-## Linux and macOS
+## Linux
 
-Download the archive for your platform from [Releases](https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest),
+### Installer (.deb, Debian / Ubuntu)
+
+```bash
+sudo apt install ./DroidDesk-1.0.0-linux-amd64.deb
+droiddesk
+```
+
+The package installs the client, `adb`, the server, desktop entries, icons,
+manual page and shell completions. Remove it with `sudo apt remove droiddesk`.
+
+### Portable
+
+Download `droiddesk-linux-x86_64-1.0.0.tar.gz` from
+[Releases](https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest),
 extract it, and run the binary:
 
 ```bash
@@ -114,9 +130,25 @@ cd droiddesk-linux-x86_64-1.0.0
 ./droiddesk
 ```
 
-Replace the archive name with `droiddesk-macos-aarch64-1.0.0.tar.gz` (Apple
-Silicon) or `droiddesk-macos-x86_64-1.0.0.tar.gz` (Intel) on macOS. The archive
-already includes `adb`, the server package and the required files.
+## macOS
+
+### Installer (.dmg / .pkg)
+
+Open `DroidDesk-1.0.0-macos-arm64.dmg` (Apple Silicon) or
+`DroidDesk-1.0.0-macos-x86_64.dmg` (Intel), then double-click the `.pkg` inside
+and follow the Installer. The standalone `.pkg` files are also available. After
+installation run `droiddesk` from Terminal.
+
+The macOS installer is not code-signed. If macOS blocks it, open
+**System Settings → Privacy & Security** and choose **Open Anyway**, then run
+the Installer again.
+
+### Portable
+
+Download `droiddesk-macos-aarch64-1.0.0.tar.gz` (Apple Silicon) or
+`droiddesk-macos-x86_64-1.0.0.tar.gz` (Intel), extract it, and run
+`./droiddesk`. The archive already includes `adb`, the server package and the
+required files.
 
 ## Quick start (CLI)
 
@@ -187,8 +219,8 @@ Pushing a version tag (for example `v1.0.0`) runs
 
 1. builds `droiddesk-server` on Ubuntu with JDK 17 and Android SDK;
 2. builds the **Windows x64** client, Win32 launcher, portable ZIP and NSIS installer on Ubuntu;
-3. builds the **Linux x86_64** client archive on Ubuntu 22.04;
-4. builds the **macOS arm64** (Apple Silicon) and **macOS x86_64** (Intel) archives on macOS runners;
+3. builds the **Linux x86_64** client archive and `.deb` installer on Ubuntu 22.04;
+4. builds the **macOS arm64** (Apple Silicon) and **macOS x86_64** (Intel) archives, `.pkg` installers and `.dmg` disk images on macOS runners;
 5. generates `SHA256SUMS.txt` and attaches every file to the GitHub Release.
 
 You can also trigger the workflow manually from the **Actions** tab
@@ -208,13 +240,24 @@ bash release/package_client.sh win64 zip
 bash release/build_installer.sh       # creates release/output/DroidDesk-Setup-1.0.0.exe
 ```
 
-### Linux / macOS
+### Linux
 
 ```bash
 export VERSION=1.0.0
 bash release/build_server.sh
-bash release/build_linux.sh x86_64      # or: bash release/build_macos.sh aarch64|x86_64
+bash release/build_linux.sh x86_64
 bash release/package_client.sh linux-x86_64 tar.gz
+bash release/build_linux_installer.sh x86_64   # creates release/output/DroidDesk-1.0.0-linux-amd64.deb
+```
+
+### macOS
+
+```bash
+export VERSION=1.0.0
+bash release/build_server.sh
+bash release/build_macos.sh aarch64              # or x86_64
+bash release/package_client.sh macos-aarch64 tar.gz
+bash release/package_macos_installer.sh aarch64  # creates .pkg and .dmg
 ```
 
 See [doc/build.md](doc/build.md) and [doc/develop.md](doc/develop.md) for details.

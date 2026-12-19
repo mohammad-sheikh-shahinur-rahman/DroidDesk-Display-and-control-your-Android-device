@@ -120,17 +120,20 @@ jobs:
           name: droiddesk-server
           path: release/work/build-server/server
 
-      - name: Build Linux client and archive
+      - name: Build Linux client, archive and installer
         run: |
           export VERSION="${VERSION#v}"
           bash release/build_linux.sh x86_64
           bash release/package_client.sh linux-x86_64 tar.gz
+          bash release/build_linux_installer.sh x86_64
 
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v7
         with:
           name: linux-x64
-          path: release/output/droiddesk-linux-*.tar.gz
+          path: |
+            release/output/droiddesk-linux-*.tar.gz
+            release/output/DroidDesk-*-linux-amd64.deb
           if-no-files-found: error
 
   macos-arm64:
@@ -150,19 +153,23 @@ jobs:
           name: droiddesk-server
           path: release/work/build-server/server
 
-      - name: Build macOS client (arm64) and archive
+      - name: Build macOS client (arm64), archive and installers
         env:
           MACOSX_DEPLOYMENT_TARGET: '10.13'
         run: |
           export VERSION="${VERSION#v}"
           bash release/build_macos.sh aarch64
           bash release/package_client.sh macos-aarch64 tar.gz
+          bash release/package_macos_installer.sh aarch64
 
       - name: Upload macOS arm64 artifacts
         uses: actions/upload-artifact@v7
         with:
           name: macos-arm64
-          path: release/output/droiddesk-macos-aarch64-*.tar.gz
+          path: |
+            release/output/droiddesk-macos-aarch64-*.tar.gz
+            release/output/DroidDesk-*-macos-arm64.pkg
+            release/output/DroidDesk-*-macos-arm64.dmg
           if-no-files-found: error
 
   macos-x86_64:
@@ -186,7 +193,7 @@ jobs:
           name: droiddesk-server
           path: release/work/build-server/server
 
-      - name: Build macOS client (x86_64) and archive
+      - name: Build macOS client (x86_64), archive and installers
         env:
           MACOSX_DEPLOYMENT_TARGET: '10.13'
         run: |
@@ -194,12 +201,16 @@ jobs:
           export VERSION="${VERSION#v}"
           bash release/build_macos.sh x86_64
           bash release/package_client.sh macos-x86_64 tar.gz
+          bash release/package_macos_installer.sh x86_64
 
       - name: Upload macOS x86_64 artifacts
         uses: actions/upload-artifact@v7
         with:
           name: macos-x64
-          path: release/output/droiddesk-macos-x86_64-*.tar.gz
+          path: |
+            release/output/droiddesk-macos-x86_64-*.tar.gz
+            release/output/DroidDesk-*-macos-x86_64.pkg
+            release/output/DroidDesk-*-macos-x86_64.dmg
           if-no-files-found: error
 
   publish:

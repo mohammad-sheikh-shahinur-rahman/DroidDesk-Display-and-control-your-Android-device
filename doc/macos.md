@@ -2,52 +2,50 @@
 
 ## Install
 
-### From the official release
+### Installer (.dmg / .pkg)
 
-Download a static build of the [latest release]:
+Download the installer for your Mac from the [latest release][latest release]:
 
- - [`droiddesk-macos-aarch64-v1.0.0.tar.gz`][direct-macos-aarch64] (aarch64)  
-   <sub>SHA-256: `7b7a3323ab4936bcfee60b4312c58406a8367339f528f5d3a0b871798a8eaa26`</sub>
- - [`droiddesk-macos-x86_64-v1.0.0.tar.gz`][direct-macos-x86_64] (x86_64)  
-   <sub>SHA-256: `54a6b3184c72d6fb1a0dda7cb1f38cc6c83ea76f1d8d5ff221fe1a6870a2af93`</sub>
+| Mac | Disk image | Standalone package |
+| --- | --- | --- |
+| Apple Silicon (arm64) | `DroidDesk-1.0.0-macos-arm64.dmg` | `DroidDesk-1.0.0-macos-arm64.pkg` |
+| Intel (x86_64) | `DroidDesk-1.0.0-macos-x86_64.dmg` | `DroidDesk-1.0.0-macos-x86_64.pkg` |
 
-[latest release]: https://github.com/Itamadersomajinc/DroidDesk/releases/latest
-[direct-macos-aarch64]: https://github.com/Itamadersomajinc/DroidDesk/releases/download/v1.0.0/droiddesk-macos-aarch64-v1.0.0.tar.gz
-[direct-macos-x86_64]: https://github.com/Itamadersomajinc/DroidDesk/releases/download/v1.0.0/droiddesk-macos-x86_64-v1.0.0.tar.gz
+Open the `.dmg`, double-click the `.pkg` inside and follow the Installer (or
+double-click the standalone `.pkg`). DroidDesk is installed in `/usr/local`:
 
-and extract it.
+- `/usr/local/bin/droiddesk` — command-line launcher
+- `/usr/local/lib/droiddesk/` — client, server, `adb` and icons
+- manual page and shell completions under `/usr/local/share`
 
+The installer is not code-signed. If macOS blocks it, open
+**System Settings → Privacy & Security**, choose **Open Anyway** for the
+package, then run the Installer again.
 
-### From a package manager
+[latest release]: https://github.com/mohammad-sheikh-shahinur-rahman/DroidDesk-Display-and-control-your-Android-device/releases/latest
 
-DroidDesk is available in [Homebrew]:
+### Portable archive
 
-```bash
-brew install droiddesk
-```
-
-[Homebrew]: https://brew.sh/
-
-You need `adb`, accessible from your `PATH`. If you don't have it yet:
-
-```bash
-brew install --cask android-platform-tools
-```
-
-Alternatively, DroidDesk is also available in [MacPorts], which sets up `adb` for you:
+Download `droiddesk-macos-aarch64-1.0.0.tar.gz` (Apple Silicon) or
+`droiddesk-macos-x86_64-1.0.0.tar.gz` (Intel) from the
+[latest release][latest release] and extract it:
 
 ```bash
-sudo port install droiddesk
+tar xzf droiddesk-macos-aarch64-1.0.0.tar.gz
+cd droiddesk-macos-aarch64-1.0.0
+./droiddesk
 ```
 
-[MacPorts]: https://www.macports.org/
+The archive is self-contained: it includes `adb`, the server package, icons and
+the manual page.
 
-_See [build.md](build.md) to build and install the app manually._
+### Build from source
 
+See [build.md](build.md) and the [README](../README.md#build-from-source).
 
 ## Run
 
-_Make sure that your device meets the [prerequisites](/README.md#prerequisites)._
+_Make sure that your device meets the [prerequisites](../README.md#prerequisites)._
 
 Once installed, run from a terminal:
 
@@ -62,6 +60,7 @@ droiddesk --no-audio --record=file.mkv
 ```
 
 Documentation for command line arguments is available:
- - `man droiddesk`
- - `droiddesk --help`
- - on [github](/README.md)
+
+- `man droiddesk`
+- `droiddesk --help`
+- [README](../README.md)
